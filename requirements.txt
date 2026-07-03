@@ -1,0 +1,10 @@
+# Núcleo do portal
+mkdocs-material>=9.5
+pymdown-extensions>=10.7
+
+# Plugins opcionais (habilite em mkdocs.yml conforme necessário)
+mike>=2.1                        # versionamento da doc
+mkdocs-awesome-pages-plugin>=2.9 # navegação automática por pastas
+mkdocs-git-revision-date-localized-plugin>=1.2
+mkdocs-rss-plugin>=1.12          # RSS (Go Live / changelog)
+mkdocs-with-pdf>=0.9             # export PDF

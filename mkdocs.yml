@@ -1,0 +1,200 @@
+site_name: BookLoop — Documentação Oficial
+site_description: >-
+  Portal oficial do BookLoop — a plataforma para compartilhamento responsável de
+  conhecimento. Documentação técnica, de produto e de operação, tratada como código.
+site_author: BookLoop
+site_url: https://led-ds.github.io/bookloop-docs/
+copyright: Copyright &copy; 2026 BookLoop — Documentação como código.
+repo_name: Led-ds/bookloop-docs
+repo_url: https://github.com/Led-ds/bookloop-docs
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: pt-BR
+  custom_dir: docs/overrides
+  logo: images/logo.svg
+  favicon: images/logo.svg
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.tooltips
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Alternar automaticamente
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Modo escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Led-ds
+  generator: false
+  version:
+    provider: mike
+    default: latest
+
+plugins:
+  - search:
+      lang:
+        - pt
+        - en
+  - tags
+  - git-revision-date-localized:
+      type: date
+      fallback_to_build_date: true
+      enable_creation_date: false
+  # Plugins opcionais — descomente após instalar (ver requirements.txt):
+  # - awesome-pages
+  # - git-revision-date-localized:
+  # type: timeago
+  # - rss:
+  # match_path: golive/.*
+  # - with-pdf:
+  # cover_title: BookLoop — Documentação Oficial
+  # output_path: pdf/bookloop-docs.pdf
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - toc:
+      permalink: true
+      permalink_title: Link para esta seção
+  - tables
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.critic
+  - pymdownx.caret
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.tilde
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+nav:
+  - Início:
+      - index.md
+      - Manifesto: home/manifesto.md
+      - Missão, Visão e Valores: home/missao-visao-valores.md
+      - História: home/historia.md
+  - Product Handbook:
+      - product/index.md
+      - Problema e mercado: product/problema-mercado.md
+      - Público-alvo e personas: product/personas.md
+      - Jornada do usuário: product/jornada.md
+      - Regras de negócio: product/regras-de-negocio.md
+      - Casos de uso:
+          - use-cases/index.md
+          - Cadastrar livro: use-cases/cadastrar-livro.md
+          - Solicitar empréstimo: use-cases/solicitar-emprestimo.md
+          - Ciclo do empréstimo: use-cases/ciclo-emprestimo.md
+  - Engineering Handbook:
+      - engineering/index.md
+      - Arquitetura (C4): architecture/index.md
+      - Visão de contêineres: architecture/containers.md
+      - Clean & Hexagonal: architecture/clean-hexagonal.md
+      - DDD:
+          - ddd/index.md
+          - Agregados e entidades: ddd/agregados.md
+          - Eventos de domínio: ddd/eventos.md
+  - Backend:
+      - backend/index.md
+      - Spring Security & JWT: backend/security-jwt.md
+      - Persistência (JPA/Flyway): backend/persistencia.md
+      - API (OpenAPI): backend/api-openapi.md
+  - Frontend:
+      - frontend/index.md
+      - Arquitetura do front: frontend/arquitetura.md
+      - Validação & UX: frontend/validacao-ux.md
+  - Banco de dados:
+      - database/index.md
+      - Modelo (DER): database/der.md
+      - Migrações: database/migracoes.md
+  - Cloud:
+      - aws/index.md
+      - Topologia AWS: aws/topologia.md
+      - Rede e segurança: aws/rede-seguranca.md
+  - Terraform:
+      - terraform/index.md
+      - Módulos: terraform/modulos.md
+      - State & ambientes: terraform/state-ambientes.md
+  - DevOps:
+      - devops/index.md
+      - CI/CD: devops/cicd.md
+      - Deploy & Rollback: devops/deploy-rollback.md
+  - Segurança:
+      - security/index.md
+      - OWASP & LGPD: security/owasp-lgpd.md
+  - Operação:
+      - operations/index.md
+      - Runbooks: operations/runbooks.md
+      - Troubleshooting: troubleshooting/index.md
+  - Decisões (ADR):
+      - adr/index.md
+      - ADR-0001 Java 21: adr/0001-java-21.md
+      - ADR-0002 Spring Boot: adr/0002-spring-boot.md
+      - ADR-0003 React + Vite: adr/0003-react-vite.md
+      - ADR-0004 Terraform: adr/0004-terraform.md
+      - ADR-0005 AWS: adr/0005-aws.md
+      - ADR-0006 RDS PostgreSQL: adr/0006-rds-postgresql.md
+      - ADR-0007 App Runner: adr/0007-app-runner.md
+  - Go Live:
+      - golive/index.md
+      - Linha do tempo: golive/timeline.md
+      - Lições aprendidas: golive/licoes.md
+  - Roadmap:
+      - roadmap/index.md
+  - Sobre esta documentação:
+      - Manutenção: meta/manutencao.md
+      - Guia de estilo: meta/estilo.md
+      - Glossário: meta/glossario.md
+      - Status: meta/status.md

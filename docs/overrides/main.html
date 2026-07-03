@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  {% set title = page.title if page and page.title else config.site_name %}
+  {% set desc = page.meta.description if page and page.meta and page.meta.description else config.site_description %}
+  {% set url = page.canonical_url if page and page.canonical_url else config.site_url %}
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{ title }}" />
+  <meta property="og:description" content="{{ desc }}" />
+  <meta property="og:url" content="{{ url }}" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="{{ title }}" />
+  <meta name="twitter:description" content="{{ desc }}" />
+{% endblock %}

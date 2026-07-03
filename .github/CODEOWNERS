@@ -1,0 +1,19 @@
+# Donos por área da documentação. Um PR que toca estes caminhos exige review do time dono.
+# Substitua os handles pelos times reais quando o repositório for para a organização.
+
+*                       @Led-ds
+
+/docs/product/          @Led-ds
+/docs/use-cases/        @Led-ds
+/docs/engineering/      @Led-ds
+/docs/architecture/     @Led-ds
+/docs/adr/              @Led-ds
+/docs/ddd/              @Led-ds
+/docs/backend/          @Led-ds
+/docs/frontend/         @Led-ds
+/docs/aws/              @Led-ds
+/docs/terraform/        @Led-ds
+/docs/devops/           @Led-ds
+/docs/security/         @Led-ds
+/docs/operations/       @Led-ds
+/docs/troubleshooting/  @Led-ds
