@@ -4,3 +4,13 @@ __pycache__/
 *.pyc
 .DS_Store
 .cache/
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Maven
+target/
+
+# Logs
+*.log
