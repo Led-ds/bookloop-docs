@@ -20,6 +20,14 @@ erDiagram
       string role
       int penalties_count
       boolean active
+      string bio
+      string avatar_url
+      string city
+      string state
+      string address_line
+      string neighborhood
+      string postal_code
+      boolean profile_completed
     }
     BOOKS {
       uuid id PK
@@ -51,3 +59,7 @@ erDiagram
 - `email` é único (`UK`) — invariante de `User`.
 - `isbn` é `VARCHAR(20)` — um único código por livro (ver [Validação & UX](../frontend/validacao-ux.md)).
 - `book_condition`/`status`/`genre` guardados como texto do enum (legível em consultas).
+- `books.status` ∈ `{AVAILABLE, RESERVED, RENTED}`; `rentals.status` ∈
+  `{PENDING, APPROVED, ACTIVE, RETURNED, OVERDUE, REJECTED, CANCELLED}` (padronizados na v1.2).
+- Colunas de **perfil** (`city`, `state`, `address_line`, `neighborhood`, `postal_code`, `bio`,
+  `avatar_url`, `profile_completed`) adicionadas na `V5__user_profile.sql`.

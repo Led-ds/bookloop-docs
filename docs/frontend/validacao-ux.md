@@ -20,6 +20,10 @@ GOV.UK, Stripe) para tornar o erro **útil**.
   `aria-invalid`, `aria-describedby`).
 - **Rótulos legíveis** em selects (ex.: "Não-ficção" em vez de `NAO_FICCAO`).
 - **`trim()`** antes de enviar (remove espaços/tabs acidentais).
+- **Badges de status** consistentes e semânticos, sem misturar livro e aluguel: livro
+  (Disponível/Reservado/Alugado) e aluguel (Pendente/Aprovado/Ativo/Devolvido/Atrasado/Recusado).
+- **Estados vazios elegantes** no perfil (abas Meus livros/Alugados/Histórico/Penalidades) e em
+  listas sem dados — nunca uma tela quebrada.
 
 ```mermaid
 flowchart TD

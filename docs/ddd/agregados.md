@@ -13,12 +13,15 @@ invariantes.
 
 === "Book"
     **Raiz:** `Book`. **VOs/enums:** `Genre`, `BookCondition`, `BookStatus`.
-    **Invariantes:** um livro `RENTED` não fica disponível; visibilidade controlada por `isPublic`.
+    **Status:** `AVAILABLE` · `RESERVED` · `RENTED`. **Invariantes:** aprovar um pedido reserva o
+    livro (`RESERVED`); ativar/retirar o marca `RENTED`; devolver volta a `AVAILABLE`. Visibilidade
+    pública controlada por `isPublic`; um livro `RENTED` não pode ser editado.
 
 === "Rental"
     **Raiz:** `Rental`. **Enum:** `RentalStatus`.
+    **Status:** `PENDING` · `APPROVED` · `ACTIVE` · `RETURNED` · `OVERDUE` · `REJECTED` · `CANCELLED`.
     **Invariantes:** transições de estado válidas (ver [ciclo](../use-cases/ciclo-emprestimo.md));
-    `markLateIfOverdue()` marca atraso; termo aceito é obrigatório para iniciar.
+    atraso é representado por `OVERDUE`; termo aceito é obrigatório para iniciar.
 
 === "User"
     **Raiz:** `User`. **Enum:** `Role` (`USER`, `ADMIN`).
@@ -42,7 +45,7 @@ classDiagram
       +UUID id
       +RentalStatus status
       +LocalDate endDate
-      +markLateIfOverdue()
+      +markOverdueIfLate()
     }
     class User {
       +UUID id
@@ -57,4 +60,4 @@ classDiagram
 
 !!! warning "Não vaze o agregado"
     Repositórios retornam raízes de agregado; a aplicação orquestra, mas quem decide "posso mudar
-    para `LATE`?" é o próprio `Rental`.
+    para `OVERDUE`?" é o próprio `Rental`.
