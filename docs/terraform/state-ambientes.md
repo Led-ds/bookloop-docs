@@ -28,6 +28,11 @@ Cada ambiente tem sua **key** de state e compõe os módulos. Fluxo de promoçã
 dev    homolog    prod   (sempre via PR)
 ```
 
+!!! warning "Destruir um ambiente não apaga o state"
+    O `destroy` de um ambiente (ex.: dev, via `scripts/terraform-destroy-dev.sh`) remove os recursos
+    daquele ambiente, mas **não** toca no `bootstrap` (bucket de state S3 + lock DynamoDB) — que é um
+    root separado. Ver runbook [Destruir o ambiente DEV](../operations/runbooks.md).
+
 !!! note "Ovo e galinha, resolvido"
     O `bootstrap` usa state **local** (só ele), porque cria o próprio backend remoto que os
     ambientes usarão. Ver [ADR-0003 (na plataforma)] — resumo em [Terraform](index.md).

@@ -28,9 +28,14 @@ sequenceDiagram
 
 ## Regras de segurança
 
-- Rotas públicas: `/auth/**`, catálogo (`GET /books/**`), health e docs.
+- Rotas públicas: `/auth/**`, catálogo (`GET /books/**`), `GET /actuator/health`, docs e a
+  vitrine pública `GET /api/v1/public/**` (Home não logada).
 - Demais rotas exigem autenticação  **401** se ausente; **403** se autenticado sem permissão.
 - Chave HMAC construída no _startup_ (mínimo 256 bits); segredo vem do ambiente/Secrets Manager.
+- O filtro JWT **ignora** requisições sem header `Bearer` (não bloqueia rota pública): uma chamada
+  anônima a `/api/v1/public/home` responde **200**, não 401.
+- **CORS externalizado** (v1.1): as origens permitidas vêm de `APP_CORS_ALLOWED_ORIGINS`
+  (ex.: `http://localhost:5173` + a URL do frontend no App Runner), injetada como env do serviço.
 
 ## Refresh transparente
 
